@@ -1,17 +1,25 @@
 [project]
-name = "backend"
+name = "vericore-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Backend for Vericore - Codebase Security, Backed by Evidence."
 readme = "README.md"
 authors = [
-    { name = "AryanK-47", email = "aaryankush05@gmail.com" }
+    { name = "AryanK-47" }
 ]
 requires-python = ">=3.12"
-dependencies = []
-
-[project.scripts]
-backend = "backend:main"
+dependencies = [
+    "fastapi>=0.170.1",
+    "rich>=15.0.0",
+    "typer>=0.30.3",
+    "uvicorn[standard]>=0.58.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.0,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "vericore"
+
+[project.scripts]
+vericore = "vericore.cli:app"
